@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CloudOps Hub | Enterprise DevOps Platform</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header class="topbar">
+    <div>
+        <h1>CloudOps Hub</h1>
+        <p>Enterprise DevOps & Cloud Operations Platform</p>
+    </div>
+
+    <div class="platform-status">
+        <span class="status-dot"></span>
+        <span id="platform-status">Checking Platform...</span>
+    </div>
+</header>
+
+
+<main class="container">
+
+    <!-- HERO -->
+
+    <section class="hero">
+        <div>
+            <p class="eyebrow">CLOUD OPERATIONS CONTROL CENTER</p>
+
+            <h2>
+                Application, infrastructure and deployment
+                visibility from one platform.
+            </h2>
+
+            <p>
+                CloudOps Hub provides operational visibility
+                across applications, environments, deployments,
+                incidents and cloud services.
+            </p>
+        </div>
+    </section>
+
+
+    <!-- METRICS -->
+
+    <section class="cards">
+
+        <div class="card">
+            <span>Applications</span>
+            <strong id="application-count">—</strong>
+            <small>Registered applications</small>
+        </div>
+
+        <div class="card">
+            <span>Services</span>
+            <strong id="service-count">—</strong>
+            <small>Platform services</small>
+        </div>
+
+        <div class="card">
+            <span>Environments</span>
+            <strong id="environment-count">—</strong>
+            <small>Cloud environments</small>
+        </div>
+
+        <div class="card">
+            <span>Deployments</span>
+            <strong id="deployment-count">—</strong>
+            <small>Deployment records</small>
+        </div>
+
+        <div class="card">
+            <span>Open Incidents</span>
+            <strong id="incident-count">—</strong>
+            <small>Active operational incidents</small>
+        </div>
+
+    </section>
+
+
+    <!-- PLATFORM HEALTH -->
+
+    <section class="panel">
+
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">REAL-TIME STATUS</p>
+                <h2>Platform Health</h2>
+            </div>
+
+            <button id="refresh-button">
+                Refresh
+            </button>
+        </div>
+
+
+        <div class="resource-grid">
+
+            <div class="resource">
+                <strong>Flask API</strong>
+                <span id="api-status" class="status">
+                    Checking...
+                </span>
+                <small>Backend application service</small>
+            </div>
+
+            <div class="resource">
+                <strong>PostgreSQL</strong>
+                <span id="database-status" class="status">
+                    Checking...
+                </span>
+                <small>Application database</small>
+            </div>
+
+            <div class="resource">
+                <strong>GitHub</strong>
+                <span class="status">
+                    Not Connected
+                </span>
+                <small>Source control and CI/CD</small>
+            </div>
+
+            <div class="resource">
+                <strong>Microsoft Azure</strong>
+                <span class="status">
+                    Not Deployed
+                </span>
+                <small>Cloud infrastructure</small>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- APPLICATIONS -->
+
+    <section class="panel">
+
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">APPLICATION INVENTORY</p>
+                <h2>Applications</h2>
+            </div>
+        </div>
+
+
+        <form id="application-form" class="data-form">
+
+            <input
+                id="application-name"
+                type="text"
+                placeholder="Application name"
+                required
+            >
+
+            <input
+                id="application-owner"
+                type="text"
+                placeholder="Owner"
+                required
+            >
+
+            <input
+                id="application-environment"
+                type="text"
+                placeholder="Environment"
+                required
+            >
+
+            <select id="application-status" required>
+                <option value="healthy">Healthy</option>
+                <option value="degraded">Degraded</option>
+                <option value="offline">Offline</option>
+            </select>
+
+            <input
+                id="application-repository"
+                type="text"
+                placeholder="GitHub repository URL"
+            >
+
+            <button type="submit">
+                Register Application
+            </button>
+
+        </form>
+
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Application</th>
+                        <th>Owner</th>
+                        <th>Environment</th>
+                        <th>Status</th>
+                        <th>Repository</th>
+                    </tr>
+                </thead>
+
+                <tbody id="applications-table">
+
+                    <tr>
+                        <td colspan="6">
+                            Loading applications...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- SERVICES -->
+
+    <section class="panel">
+
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">SERVICE INVENTORY</p>
+                <h2>Platform Services</h2>
+            </div>
+        </div>
+
+
+        <form id="service-form" class="data-form">
+
+            <input
+                id="service-name"
+                type="text"
+                placeholder="Service name"
+                required
+            >
+
+            <input
+                id="service-environment"
+                type="text"
+                placeholder="Environment"
+                required
+            >
+
+            <select id="service-status" required>
+                <option value="healthy">Healthy</option>
+                <option value="degraded">Degraded</option>
+                <option value="offline">Offline</option>
+            </select>
+
+            <button type="submit">
+                Add Service
+            </button>
+
+        </form>
+
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Service</th>
+                        <th>Environment</th>
+                        <th>Status</th>
+                        <th>Created</th>
+                    </tr>
+                </thead>
+
+                <tbody id="services-table">
+
+                    <tr>
+                        <td colspan="5">
+                            Loading services...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- ENVIRONMENTS -->
+
+    <section class="panel">
+
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">CLOUD INFRASTRUCTURE</p>
+                <h2>Environments</h2>
+            </div>
+        </div>
+
+
+        <form id="environment-form" class="data-form">
+
+            <input
+                id="environment-name"
+                type="text"
+                placeholder="Environment name"
+                required
+            >
+
+            <input
+                id="cloud-provider"
+                type="text"
+                placeholder="Cloud provider"
+                required
+            >
+
+            <input
+                id="environment-region"
+                type="text"
+                placeholder="Region"
+            >
+
+            <select id="environment-status" required>
+                <option value="active">Active</option>
+                <option value="maintenance">Maintenance</option>
+                <option value="offline">Offline</option>
+            </select>
+
+            <button type="submit">
+                Add Environment
+            </button>
+
+        </form>
+
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Environment</th>
+                        <th>Cloud Provider</th>
+                        <th>Region</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="environments-table">
+
+                    <tr>
+                        <td colspan="5">
+                            Loading environments...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- DEPLOYMENTS -->
+
+    <section class="panel">
+
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">SOFTWARE DELIVERY</p>
+                <h2>Deployments</h2>
+            </div>
+        </div>
+
+
+        <form id="deployment-form" class="data-form">
+
+            <input
+                id="deployment-application"
+                type="text"
+                placeholder="Application"
+                required
+            >
+
+            <input
+                id="deployment-version"
+                type="text"
+                placeholder="Version e.g. v1.0.0"
+                required
+            >
+
+            <input
+                id="deployment-environment"
+                type="text"
+                placeholder="Environment"
+                required
+            >
+
+            <select id="deployment-status" required>
+                <option value="successful">Successful</option>
+                <option value="failed">Failed</option>
+                <option value="running">Running</option>
+            </select>
+
+            <input
+                id="deployed-by"
+                type="text"
+                placeholder="Deployed by"
+                required
+            >
+
+            <button type="submit">
+                Record Deployment
+            </button>
+
+        </form>
+
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Application</th>
+                        <th>Version</th>
+                        <th>Environment</th>
+                        <th>Status</th>
+                        <th>Deployed By</th>
+                    </tr>
+                </thead>
+
+                <tbody id="deployments-table">
+
+                    <tr>
+                        <td colspan="6">
+                            Loading deployments...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- INCIDENTS -->
+
+    <section class="panel">
+
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">PLATFORM RELIABILITY</p>
+                <h2>Incidents</h2>
+            </div>
+        </div>
+
+
+        <form id="incident-form" class="data-form">
+
+            <input
+                id="incident-application"
+                type="text"
+                placeholder="Application"
+            >
+
+            <input
+                id="incident-title"
+                type="text"
+                placeholder="Incident title"
+                required
+            >
+
+            <select id="incident-severity" required>
+                <option value="SEV1">SEV1 - Critical</option>
+                <option value="SEV2">SEV2 - High</option>
+                <option value="SEV3">SEV3 - Medium</option>
+                <option value="SEV4">SEV4 - Low</option>
+            </select>
+
+            <select id="incident-status" required>
+                <option value="open">Open</option>
+                <option value="investigating">Investigating</option>
+                <option value="resolved">Resolved</option>
+            </select>
+
+            <input
+                id="incident-description"
+                type="text"
+                placeholder="Incident description"
+            >
+
+            <button type="submit">
+                Create Incident
+            </button>
+
+        </form>
+
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Application</th>
+                        <th>Incident</th>
+                        <th>Severity</th>
+                        <th>Status</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+
+                <tbody id="incidents-table">
+
+                    <tr>
+                        <td colspan="6">
+                            Loading incidents...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- DELIVERY ROADMAP -->
+
+    <section class="panel">
+
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">ENTERPRISE DELIVERY</p>
+                <h2>Platform Integration</h2>
+            </div>
+        </div>
+
+
+        <div class="resource-grid">
+
+            <div class="resource">
+                <strong>GitHub Enterprise</strong>
+                <span>Repository & Governance</span>
+            </div>
+
+            <div class="resource">
+                <strong>GitHub Actions</strong>
+                <span>CI/CD Automation</span>
+            </div>
+
+            <div class="resource">
+                <strong>Azure</strong>
+                <span>Cloud Infrastructure</span>
+            </div>
+
+            <div class="resource">
+                <strong>Microsoft Entra ID</strong>
+                <span>Identity & Access</span>
+            </div>
+
+            <div class="resource">
+                <strong>Docker</strong>
+                <span>Containerization</span>
+            </div>
+
+            <div class="resource">
+                <strong>AKS</strong>
+                <span>Kubernetes Platform</span>
+            </div>
+
+            <div class="resource">
+                <strong>DevSecOps</strong>
+                <span>Security Controls</span>
+            </div>
+
+            <div class="resource">
+                <strong>Observability</strong>
+                <span>Metrics, Logs & Health</span>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+    CloudOps Hub • Enterprise DevOps Platform
+</footer>
+
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+</html>
