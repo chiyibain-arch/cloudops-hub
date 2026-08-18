@@ -1,3 +1,4 @@
+
 name: CloudOps Hub CI
 
 on:
@@ -32,3 +33,8 @@ jobs:
 
       - name: Run automated tests
         run: python -m pytest -v
+
+      - name: Run Bandit security scan
+        run: |
+          pip install bandit
+          bandit -r app.py
